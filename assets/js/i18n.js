@@ -20,18 +20,18 @@
     'hero.btnWriteups': 'Read my writeups',
     'hero.btnCv': 'Download my CV',
     'hero.btnContact': 'Contact me',
-    'hero.available': '<span class="ok">●</span> Available for a CTI apprenticeship, 3 weeks in company / 1 week at school',
+    'hero.available': '<span class="ok">●</span> Available immediately for a SOC &amp; CTI apprenticeship, 3 weeks in company / 1 week at school',
 
     // ---- about ----
     'about.p1': 'I\'m currently in the <strong>3<sup>rd</sup> year of the Cybersecurity Expert program (Master\'s level)</strong> at Oteria Cyber School, majoring in <strong>Intelligence &amp; Cyber Threats</strong>. My playground: TTP analysis (MITRE ATT&amp;CK), OSINT investigation, IOC analysis and writing threat intelligence reports.',
     'about.p2': 'Before cybersecurity, I spent two years as a <strong>professional Valorant player</strong> with the French national team (3DMAX &amp; Akroma), qualifying for France\'s top championship. Competing at that level taught me to analyze under pressure, adapt quickly and work as a team in demanding environments, reflexes that carry over directly to threat hunting and incident analysis.',
-    'about.p3': 'Technical background: two years at <strong>EPITECH</strong> (programming and algorithmic fundamentals), then a <strong>BTS SNIR</strong> (two-year degree in networks and systems) at AFORP, before specializing in cybersecurity and CTI at Oteria. I\'m looking for a <strong>CTI apprenticeship starting September 2026</strong>.',
+    'about.p3': 'Technical background: two years at <strong>EPITECH</strong> (programming and algorithmic fundamentals), then a <strong>BTS SNIR</strong> (two-year degree in networks and systems) at AFORP, before specializing in cybersecurity and CTI at Oteria. I\'m looking for a <strong>SOC &amp; CTI apprenticeship, available immediately</strong>.',
     'facts.lookingFor': 'Looking for',
-    'facts.lookingForVal': 'CTI apprenticeship',
+    'facts.lookingForVal': 'SOC & CTI apprenticeship',
     'facts.schedule': 'Schedule',
     'facts.scheduleVal': '3 wks / 1 wk',
     'facts.availability': 'Availability',
-    'facts.availabilityVal': 'September 2026',
+    'facts.availabilityVal': 'Immediate',
     'facts.education': 'Education',
     'facts.educationVal': 'Master\'s level · Oteria',
     'facts.location': 'Location',
@@ -93,6 +93,9 @@
     'projects.title': 'Personal projects',
     'projects.intro': 'Code available on my GitHub, under the handle <span style="font-family:var(--mono); color:var(--accent);">hrZXv3</span>.',
     'projects.phishing': 'Identified and analyzed infrastructure linked to phishing campaigns: indicator collection, domain analysis and TTP mapping to MITRE ATT&amp;CK.',
+    'projects.apt': 'Threat actor profiles: victimology, TTPs mapped to ATT&amp;CK, infrastructure and IOCs; summarized with the Diamond Model.',
+    'projects.sosie': 'Web tool (Next.js): from a brand name, finds look-alike domains via crt.sh (typosquats, homoglyphs) and ranks them by suspicion score.',
+    'projects.note': 'Analysis of ransomware claims (ransomware.live data): most active groups, targeted sectors, trends; one-page note written in English.',
     'projects.tracker': 'OSINT investigation on targeted profiles: collecting, correlating and analyzing public information for geolocation and profiling (tracking an APT group).',
     'projects.lab': 'Flask app simulating a login page, built to raise awareness of phishing risks and security best practices.',
     'projects.github': 'View on GitHub →',
@@ -116,7 +119,7 @@
 
     // ---- contact ----
     'contact.title': 'Let\'s work together.',
-    'contact.text': 'Actively looking for a CTI apprenticeship starting September 2026 (3 weeks in company / 1 week at school). Feel free to reach out.',
+    'contact.text': 'Actively looking for a SOC & CTI apprenticeship, available immediately (3 weeks in company / 1 week at school). Feel free to reach out.',
     'contact.badge': '<span class="pulse"></span> Open to opportunities',
     'contact.location': 'LOCATION',
 
