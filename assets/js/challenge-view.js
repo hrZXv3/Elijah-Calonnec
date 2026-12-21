@@ -154,7 +154,6 @@ function chLoadOverview() {
     });
 
     document.querySelector('.ch-progress')?.remove();
-    if (projects.length) chGithub.parentElement.insertAdjacentHTML('beforebegin', chProgressHtml(projects));
 
     chBody.innerHTML = html;
     chFixLinks(chBody, '');
