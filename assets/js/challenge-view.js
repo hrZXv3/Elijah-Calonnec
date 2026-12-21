@@ -1,6 +1,6 @@
 // =========================================================
 // Page du CTI Challenge : lit les README du repo cti-challenge sur GitHub.
-//   challenge.html              -> README principal (présentation + 25 projets)
+//   challenge.html              -> README principal (présentation + 6 projets)
 //   challenge.html?p=J01-xxx    -> README du dossier J01-xxx
 // Rien à modifier ici pendant le défi : un git push sur cti-challenge suffit
 // (GitHub met jusqu'à ~5 min à servir la nouvelle version).
@@ -15,8 +15,8 @@ const CH_TEMPLATE_MARKER = '_Ce que le projet doit produire';
 const CH_UI = {
   fr: {
     week: 'Semaine', done: 'fait', doing: 'en cours', todo: 'à venir',
-    projects: 'Les 25 projets', pipeline: 'Le fil rouge',
-    pipe: ['Collecte', 'Enrichissement', 'Visualisation', 'STIX 2.1', 'OpenCTI'],
+    projects: 'Les 6 projets', pipeline: 'Le fil rouge',
+    pipe: ['Collecte', 'Pivot infra', 'Enquête opérateur', 'Dashboard', 'Serveurs d\'origine'],
     progress: 'projets terminés',
     notPublished: 'Ce projet n\'est pas encore publié. Il arrive le',
     loadError: 'Impossible de charger le contenu depuis GitHub pour le moment.',
@@ -26,8 +26,8 @@ const CH_UI = {
   },
   en: {
     week: 'Week', done: 'done', doing: 'in progress', todo: 'upcoming',
-    projects: 'The 25 projects', pipeline: 'The common thread',
-    pipe: ['Collection', 'Enrichment', 'Visualization', 'STIX 2.1', 'OpenCTI'],
+    projects: 'The 6 projects', pipeline: 'The common thread',
+    pipe: ['Collection', 'Infra pivot', 'Operator investigation', 'Dashboard', 'Origin servers'],
     progress: 'projects completed',
     notPublished: 'This project hasn\'t been published yet. Scheduled for',
     loadError: 'Could not load the content from GitHub right now.',
@@ -107,22 +107,14 @@ function chPipelineHtml() {
 }
 
 function chGridHtml(projects) {
-  let html = `<h2>${chT('projects')}</h2>`;
-  for (let w = 0; w * 5 < projects.length; w++) {
-    const week = projects.slice(w * 5, w * 5 + 5);
-    html += `<div class="ch-week"><div class="ch-week-label">${chT('week')} ${w + 1} <span>${escapeHtml(week[0].date)} → ${escapeHtml(week[week.length - 1].date)}</span></div><div class="ch-days">`;
-    html += week.map(p => {
-      const inner = `
-        <div class="ch-day-top"><span class="ch-day-num">${escapeHtml(p.day)}</span><span class="ch-status">${chT(p.status)}</span></div>
-        <div class="ch-day-title">${escapeHtml(p.title)}</div>
-        <div class="ch-day-skills">${escapeHtml(p.skills)}</div>`;
-      return p.status === 'todo'
-        ? `<div class="ch-day is-todo">${inner}</div>`
-        : `<a class="ch-day is-${p.status}" href="challenge.html?p=${encodeURIComponent(p.dir)}">${inner}</a>`;
-    }).join('');
-    html += '</div></div>';
-  }
-  return html;
+  let html = `<h2>${chT('projects')}</h2><div class="ch-days">`;
+  html += projects.map(p => `
+    <a class="ch-day is-${p.status}" href="challenge.html?p=${encodeURIComponent(p.dir)}">
+      <div class="ch-day-top"><span class="ch-day-num">${escapeHtml(p.day)}</span></div>
+      <div class="ch-day-title">${escapeHtml(p.title)}</div>
+      <div class="ch-day-skills">${escapeHtml(p.skills)}</div>
+    </a>`).join('');
+  return html + '</div>';
 }
 
 function chNotice() {

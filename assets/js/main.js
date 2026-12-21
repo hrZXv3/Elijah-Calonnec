@@ -26,13 +26,13 @@ if (revealEls.length) {
 }
 
 // CTI Challenge : l'avancement est lu dans le tableau du README de cti-challenge
-// (colonne Statut : "fait" / "en cours" / "à faire"). Rien à mettre à jour ici.
+// (un projet par ligne). Rien à mettre à jour ici.
 const CH_REPO = 'hrZXv3/cti-challenge';
 const CH_BRANCH = 'main';
 // En local (localhost), on lit le dossier ../cti-challenge pour tester sans pousser
 const CH_LOCAL = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const CH_RAW = CH_LOCAL ? '../cti-challenge/' : `https://raw.githubusercontent.com/${CH_REPO}/${CH_BRANCH}/`;
-const CH_TOTAL = 25;
+const CH_TOTAL = 6;
 
 function chStatus(raw) {
   const s = (raw || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
@@ -41,15 +41,16 @@ function chStatus(raw) {
   return 'todo';
 }
 
-// Lignes "| J01 | 26/10 | [Titre](./dossier/) | Compétences | statut |"
+// Lignes "| [J01 - Titre](./dossier/) | Compétences |" : chaque projet listé est publié
 function chParseProjects(md) {
   return md.split('\n')
-    .filter(l => /^\|\s*J\d{2}\s*\|/.test(l))
+    .filter(l => /^\|\s*\[J\d{2}\b/.test(l))
     .map(l => {
       const c = l.split('|').slice(1, -1).map(x => x.trim());
-      const link = c[2].match(/\[([^\]]+)\]\(([^)]+)\)/);
+      const link = c[0].match(/\[([^\]]+)\]\(([^)]+)\)/);
       const dir = link ? link[2].replace(/^\.\//, '').replace(/\/$/, '') : '';
-      return { day: c[0], date: c[1], title: link ? link[1] : c[2], dir, skills: c[3], status: chStatus(c[4]) };
+      const m = (link ? link[1] : c[0]).match(/^(J\d{2})\s*-\s*(.+)$/);
+      return { day: m ? m[1] : '', date: '', title: m ? m[2] : c[0], dir, skills: c[1] || '', status: 'done' };
     });
 }
 
@@ -61,7 +62,7 @@ if (document.querySelector('[data-challenge-day]')) {
       document.querySelectorAll('[data-challenge-day]').forEach(el => { el.textContent = String(done).padStart(2, '0'); });
       document.querySelectorAll('.cp-fill').forEach(el => { el.style.width = (done / CH_TOTAL * 100) + '%'; });
     })
-    .catch(() => { /* GitHub injoignable : on garde 00/25 */ });
+    .catch(() => { /* GitHub injoignable : on garde 00/6 */ });
 }
 
 // CTI Challenge : pop-up d'arrivée (une fois par visite)
